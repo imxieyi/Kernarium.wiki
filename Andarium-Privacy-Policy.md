@@ -1,5 +1,3 @@
-# Privacy Policy for Andarium
-
 Andarium does not collect, send, store, or share any personal data, analytics, crash reports, or tracking information with the developer or any third party.
 
 ## How Your Data Stays on Your Device
