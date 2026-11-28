@@ -1,5 +1,3 @@
-# JIT
-
 *This page describes Andarium 1.2 and later.*
 
 Andarium normally runs Android's apps with its own interpreter engine. On an

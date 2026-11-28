@@ -1,5 +1,3 @@
-# Privacy Policy for Andarium
-
 Last updated: November 2026
 
 Andarium does not automatically collect or transmit personal data, analytics, crash reports, or tracking information to the developer. If you choose to send feedback or share a bug report, the recipient receives the information you choose to include. Third-party Android apps and websites you use inside Andarium follow their own privacy policies, as described below.

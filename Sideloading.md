@@ -1,5 +1,3 @@
-# Sideloading Andarium
-
 Andarium is not on the App Store. You install it yourself ("sideloading") with a signing tool and your Apple Account (or signing certificate). This page explains how, and what the memory warnings on Andarium's Welcome and Home screens mean.
 
 ## Requirements
