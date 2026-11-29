@@ -7,8 +7,11 @@ there is no switch to set.
 
 ## What it does, and what it costs
 
-- Apps that bring their own native code, as many games do, and code that
-  Android compiles on the device can run faster.
+JIT is experimental. In this version it is slower than running without it
+in most apps, browsers and games included, so Andarium is best used
+without it. It stays available for people who want to try it. To run
+without JIT again, close Andarium and open it from the Home Screen.
+
 - Android's own start and its built-in apps do not get faster, and can be
   slightly slower.
 - Once the JIT is prepared, Andarium holds memory for it until you close
