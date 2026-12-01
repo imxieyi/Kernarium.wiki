@@ -1,4 +1,4 @@
-Andarium is not on the App Store. You install it yourself ("sideloading") with a signing tool and your Apple Account (or signing certificate). This page explains how, and what the memory warnings on Andarium's Welcome and Home screens mean.
+Andarium is not on the App Store. You install it yourself ("sideloading") with a signing tool and your Apple Account (or signing certificate). This page explains how, and what the memory warning on Andarium's Welcome and Home screens means.
 
 ## Requirements
 
@@ -23,40 +23,37 @@ To update by hand, install the new IPA over the existing app using the **same Ap
 
 With a free Apple Account, sideloaded apps expire after 7 days and must be refreshed in the tool you installed them with.
 
-## The two memory capabilities
+## Increased Memory Limit
 
-Andarium requests two iOS capabilities. Whether you receive them depends on your Apple Account type, your provisioning profile, and your signing tool.
+Andarium requests the iOS capability **Increased Memory Limit**. Whether you receive it depends on your Apple Account type, your provisioning profile, and your signing tool.
 
-| Capability | What it gives Andarium | Without it |
-| --- | --- | --- |
-| **Increased Memory Limit** | iOS lets Andarium use more of your device's physical memory. On devices where it takes effect (more than 4 GB of memory, such as iPhone 15 Pro Max), it also brings the full address space. | Android gets less memory, and iOS is more likely to close Andarium while Android runs. On devices with 4 GB of memory or less, iOS typically grants no extra memory from this capability (confirmed on iPad mini 6), so Andarium does not show a warning for it there. |
-| **Extended Virtual Addressing** | A much larger virtual address space for the app. | On devices where iOS restricts the address space (for example iPad mini 6, or any device installed without Increased Memory Limit as well), Android still runs, but the virtual machine is limited to a smaller memory size (under 2 GB) and has less room to spare. Andarium shows a warning for it only when no memory size fits at all. It is worth enabling whenever your account and tool allow it. |
+- **With it:** iOS lets Andarium use more of your device's physical memory.
+- **Without it:** Android gets less memory, and iOS is more likely to close Andarium while Android runs. On devices with 4 GB of memory or less, iOS typically grants no extra memory from this capability (confirmed on iPad mini 6), so Andarium does not show a warning for it there.
 
-Andarium still lets you tap Start when a memory size fits. If you already created a virtual machine with more memory than the reduced limit allows, lower its memory under **Edit** before starting. If the device has too little address space for even the smallest size, the virtual machine cannot start until Extended Virtual Addressing is enabled.
+Andarium still lets you tap Start when a memory size fits. If you already created a virtual machine with more memory than the reduced limit allows, lower its memory under **Edit** before starting.
 
 ## "Installed without ..." on Welcome and Home
 
-From version 1.2, Andarium checks at launch what iOS actually gave the process. If a capability is missing and affects your device, Welcome and Home show a card naming it:
-
-- **Installed without Increased Memory Limit**: shown whenever this capability is missing and affects your device.
-- **Installed without Extended Virtual Addressing**: shown only when the device has no room for the virtual machine without it.
+From version 1.2, Andarium checks at launch what iOS actually gave the process. If Increased Memory Limit is missing and affects your device, Welcome and Home show a card titled **Installed without Increased Memory Limit**.
 
 The card stays until Andarium is running with the capability (or, under LiveContainer, until LiveContainer itself has it). You can keep using Andarium meanwhile whenever a memory size fits.
 
-## How to get the capabilities
+On a few devices Andarium may show **Installed without Extended Virtual Addressing** instead, when the virtual machine cannot start without that capability. It needs a paid Apple Developer Program account, with the capability enabled on the App ID.
 
-Apple allows **Increased Memory Limit** on free Apple Accounts, but restricts **Extended Virtual Addressing** to paid **Apple Developer Program** (or Enterprise) accounts. Neither capability is enabled by default on a paid App ID — both must be enabled on the App ID / provisioning profile and kept by your signing tool. Android runs without Extended Virtual Addressing on most devices, but if you have a paid account, enable both.
+## How to get the capability
 
-| How you install | Increased Memory Limit | Extended Virtual Addressing |
-| --- | --- | --- |
-| **AltStore Classic 2.2 or later** (free Apple Account) | Kept automatically. | Not available on a free Apple Account. |
-| **SideStore** (free Apple Account) | Dropped by default (open issue in SideStore as of 0.7.0). Workaround: enable **Increased Memory Limit** on Andarium's App ID with a helper such as [GetMoreRam](https://github.com/hugeBlack/GetMoreRam) or Xcode, then reinstall in SideStore. | Not available on a free Apple Account. |
-| **Impactor** (formerly Plume Impactor) | Requested and kept (free or paid Apple Account). | Not available on a free Apple Account. With a paid account, depends on whether the tool and your App ID enable it. |
-| **Sideloadly** | Not documented as kept automatically on free accounts (community reports indicate free installs drop it). With a paid Apple Developer Program account, Sideloadly supports custom app entitlements via its Patreon tier. | Not available on a free Apple Account. With a paid Apple Developer Program account, requires Sideloadly's Patreon custom-entitlements feature (or a profile/tool that preserves it). |
-| **Feather** (paid `.p12` + `.mobileprovision` certificate; does not use free Apple Accounts) | Kept if included in your imported provisioning profile (check your certificate's entitlements in Feather). | Kept if included in your imported provisioning profile. |
-| **Paid Apple Developer Program account** (general) | Supported: enable **Increased Memory Limit** on the App ID (`Certificates, Identifiers & Profiles` → `Identifiers`) and install with a tool that preserves it. | Supported: enable **Extended Virtual Addressing** on the App ID (`Certificates, Identifiers & Profiles` → `Identifiers`) and install with a tool that preserves it. |
-| **Xcode** (building from source) | Already in `Andarium.entitlements`; works automatically with both a free Personal Team and a paid team. | Already in `Andarium.entitlements`; works automatically with a paid team. A free Personal Team cannot sign Extended Virtual Addressing (remove it from Signing & Capabilities to build with a free Personal Team). |
-| **LiveContainer** | Andarium runs inside LiveContainer and inherits **LiveContainer's** capabilities (Andarium's own IPA entitlements are not applied). Stock `LiveContainer.ipa` requests Increased Memory Limit, so install or re-sign **LiveContainer itself** with a tool that keeps it (for example AltStore Classic 2.2+, Impactor, or SideStore + GetMoreRam on LiveContainer's App ID). | Stock `LiveContainer.ipa` does **not** request Extended Virtual Addressing. Reinstalling Andarium inside LiveContainer (or reinstalling stock LiveContainer with a paid account) will not add it unless LiveContainer itself is rebuilt or re-signed with Extended Virtual Addressing using a paid account or certificate. |
+Apple allows **Increased Memory Limit** on free Apple Accounts. It must be enabled on the App ID / provisioning profile and kept by your signing tool.
+
+| How you install | Increased Memory Limit |
+| --- | --- |
+| **AltStore Classic 2.2 or later** (free Apple Account) | Kept automatically. |
+| **SideStore** (free Apple Account) | Dropped by default (open issue in SideStore as of 0.7.0). Workaround: enable **Increased Memory Limit** on Andarium's App ID with a helper such as [GetMoreRam](https://github.com/hugeBlack/GetMoreRam) or Xcode, then reinstall in SideStore. |
+| **Impactor** (formerly Plume Impactor) | Requested and kept (free or paid Apple Account). |
+| **Sideloadly** | Not documented as kept automatically on free accounts (community reports indicate free installs drop it). With a paid Apple Developer Program account, Sideloadly supports custom app entitlements via its Patreon tier. |
+| **Feather** (paid `.p12` + `.mobileprovision` certificate; does not use free Apple Accounts) | Kept if included in your imported provisioning profile (check your certificate's entitlements in Feather). |
+| **Paid Apple Developer Program account** (general) | Supported: enable **Increased Memory Limit** on the App ID (`Certificates, Identifiers & Profiles` → `Identifiers`) and install with a tool that preserves it. |
+| **Xcode** (building from source) | Already in `Andarium.entitlements`; works automatically with both a free Personal Team and a paid team. A free Personal Team cannot sign Extended Virtual Addressing: remove it from Signing & Capabilities to build with one. |
+| **LiveContainer** | Andarium runs inside LiveContainer and inherits **LiveContainer's** capabilities (Andarium's own IPA entitlements are not applied). Stock `LiveContainer.ipa` requests Increased Memory Limit, so install or re-sign **LiveContainer itself** with a tool that keeps it (for example AltStore Classic 2.2+, Impactor, or SideStore + GetMoreRam on LiveContainer's App ID). |
 
 *Note on TrollStore:* TrollStore only supports iOS 14.0 beta 2 through 16.6.1, 16.7 RC, and 17.0, so it cannot be used on iOS 26 or later.
 
