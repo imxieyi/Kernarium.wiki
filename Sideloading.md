@@ -29,8 +29,8 @@ Andarium requests two iOS capabilities. Whether you receive them depends on your
 
 | Capability | What it gives Andarium | Without it |
 | --- | --- | --- |
-| **Increased Memory Limit** | iOS lets Andarium use more of your device's physical memory. | Android gets less memory, and iOS is more likely to close Andarium while Android runs. On devices with 4 GB of memory or less, iOS typically grants no extra memory from this capability (confirmed on iPad mini 6), so Andarium does not show a warning for it there. |
-| **Extended Virtual Addressing** | A much larger virtual address space for the app. | On devices where iOS restricts address space, the virtual machine is limited to a small amount of memory (for example under 2 GB) and may fail to start if too little space is available or if an existing virtual machine is set higher. On some devices (such as iPhone 15 Pro Max), iOS grants the full address space even without this capability, so Andarium does not show a warning there. |
+| **Increased Memory Limit** | iOS lets Andarium use more of your device's physical memory. On devices where it takes effect (more than 4 GB of memory, such as iPhone 15 Pro Max), it also brings the full address space. | Android gets less memory, and iOS is more likely to close Andarium while Android runs. On devices with 4 GB of memory or less, iOS typically grants no extra memory from this capability (confirmed on iPad mini 6), so Andarium does not show a warning for it there. |
+| **Extended Virtual Addressing** | A much larger virtual address space for the app. | On devices where iOS restricts the address space (for example iPad mini 6, or any device installed without Increased Memory Limit as well), Android still runs, but the virtual machine is limited to a smaller memory size (under 2 GB) and has less room to spare. Andarium shows a warning for it only when no memory size fits at all. It is worth enabling whenever your account and tool allow it. |
 
 Andarium still lets you tap Start when a memory size fits. If you already created a virtual machine with more memory than the reduced limit allows, lower its memory under **Edit** before starting. If the device has too little address space for even the smallest size, the virtual machine cannot start until Extended Virtual Addressing is enabled.
 
@@ -38,15 +38,14 @@ Andarium still lets you tap Start when a memory size fits. If you already create
 
 From version 1.2, Andarium checks at launch what iOS actually gave the process. If a capability is missing and affects your device, Welcome and Home show a card naming it:
 
-- **Installed without Increased Memory Limit**
-- **Installed without Extended Virtual Addressing**
-- **Installed without two memory capabilities**
+- **Installed without Increased Memory Limit**: shown whenever this capability is missing and affects your device.
+- **Installed without Extended Virtual Addressing**: shown only when the device has no room for the virtual machine without it.
 
 The card stays until Andarium is running with the capability (or, under LiveContainer, until LiveContainer itself has it). You can keep using Andarium meanwhile whenever a memory size fits.
 
 ## How to get the capabilities
 
-Apple allows **Increased Memory Limit** on free Apple Accounts, but restricts **Extended Virtual Addressing** to paid **Apple Developer Program** (or Enterprise) accounts. Neither capability is enabled by default on a paid App ID — both must be enabled on the App ID / provisioning profile and kept by your signing tool.
+Apple allows **Increased Memory Limit** on free Apple Accounts, but restricts **Extended Virtual Addressing** to paid **Apple Developer Program** (or Enterprise) accounts. Neither capability is enabled by default on a paid App ID — both must be enabled on the App ID / provisioning profile and kept by your signing tool. Android runs without Extended Virtual Addressing on most devices, but if you have a paid account, enable both.
 
 | How you install | Increased Memory Limit | Extended Virtual Addressing |
 | --- | --- | --- |
