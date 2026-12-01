@@ -7,13 +7,13 @@ there is no switch to set.
 
 ## What it does, and what it costs
 
-JIT is experimental. In this version it is slower than running without it
-in most apps, browsers and games included, so Andarium is best used
-without it. It stays available for people who want to try it. To run
-without JIT again, close Andarium and open it from the Home Screen.
+JIT is optional and experimental. It makes heavy work much faster: CPU
+performance improves by more than 100%, while Andarium's load on the
+device's processor drops by about 5%. Apps may start more slowly with it.
+To run without JIT again, close Andarium and open it from the Home Screen.
 
-- Android's own start and its built-in apps do not get faster, and can be
-  slightly slower.
+- 32-bit apps run much slower with JIT. Leave JIT off if you use them.
+- Android's own start and its built-in apps do not get faster.
 - Once the JIT is prepared, Andarium holds memory for it until you close
   Andarium, even while Android is not running.
 - The JIT is not available when Andarium runs on a Mac or on Apple Vision
